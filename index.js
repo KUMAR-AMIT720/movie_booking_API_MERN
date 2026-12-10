@@ -1,14 +1,14 @@
 const express = require("express");
 
 // in modern we directly use app.use(express.urlencoded({extended:false})) for form data  to json & fro raw data app.use(express.json()) to json;
-const bodyparser = require("body-parser");
+// const bodyparser = require("body-parser");
 
 const env = require("dotenv");
 env.config(); // to initilize our .env file
 // we can use it as : const PORT = process.env.PORT; then the value of port was assign to PORT.
 
 const mongoose = require("mongoose");
-
+const Movie=require("./models/movies.model.js");
 const app = express();
 
 //middlewares
@@ -25,8 +25,18 @@ app.get("/home",(req,res)=>{
 app.listen(process.env.PORT,async()=>{
     console.log(`server started on port ${process.env.PORT}`);
     try{
-        mongoose.connect(process.env.DB_URL) 
+        await mongoose.connect(process.env.DB_URL) 
         console.log("connected to mongo");
+        // await Movie.create({
+        //     name:"bachan pandey",
+        //     description:"comedy masala movie",
+        //     casts:["akshay kumar","kritis senon","rampal yadav"],
+        //     director:"mohamad musab",
+        //     trailerUrl:"https://youtu.be/0SIpWsSheTo",
+        //     language:"hindi",
+        //     releasedate:"01/03/2004",
+        //     releasestatus:"RELEASED"
+        // });
     } catch (err) {
         console.log("not abel to connect to mongo",err)
     }
