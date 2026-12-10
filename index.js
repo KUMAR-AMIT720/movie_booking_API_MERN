@@ -11,10 +11,16 @@ const mongoose = require("mongoose");
 const Movie=require("./models/movies.model.js");
 const app = express();
 
+
+const MovieRoutes = require("./routes/movie.routes.js");
+
+
 //middlewares
 app.use(express.json());
 app.use(express.urlencoded({extended:false}));
 
+// invoking movies routes
+MovieRoutes(app);
 
 app.get("/home",(req,res)=>{
      return res.json({
