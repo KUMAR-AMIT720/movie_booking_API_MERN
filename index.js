@@ -22,12 +22,7 @@ app.use(express.urlencoded({extended:false}));
 // invoking movies routes
 MovieRoutes(app);
 
-app.get("/home",(req,res)=>{
-     return res.json({
-        success:true,
-        message:"fetched home"
-     })
-})
+
 app.listen(process.env.PORT,async()=>{
     console.log(`server started on port ${process.env.PORT}`);
     try{
