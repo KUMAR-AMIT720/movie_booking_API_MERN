@@ -1,8 +1,15 @@
 
+const { response } = require("express");
 const Movie=require("../models/movies.model");
 
 const movieService = require("../services/movie.service");
 
+const {
+    errorResponseBody,
+    successResponseBody
+} = require("../utils/responsebody");
+//-------------------------------------------------------------------------------------
+/*
 const errorResponseBody = {
     err:{},
     data:{},
@@ -16,55 +23,53 @@ const successResponseBody = {
     message:"successfully processed the request",
     data: {} 
 };
+ */
 
+//---------------------------------------------------------------------------------------
 
 const createMovie = async (req,res)=>{
         try{
-            const movie=await Movie.create(req.body);
-            return res.status(201).json(
-                {
-                    success:true,
-                    error:{},
-                    data:movie,
-                    message:"successfuly created a new movie"
-                }
-            )
+            
+            const response = await movieService.createMovie(req.body);
+            //added for validation error 
+            if(response.err){
+                errorResponseBody.err = response.err;
+                errorResponseBody.code = response.code;
+                errorResponseBody.message = " validation failed on few parameters of the request body";
+                return res.status(response.code).json(errorResponseBody);
+            }
+            successResponseBody.data = response; 
+            successResponseBody.message = "successfully created the movie";
+            return res.status(201).json(successResponseBody);
         }catch (err){
-            console.log(err);
-            return res.status(500).json({
-                success:true,
-                error:err,
-                data:{},
-                message:"something went wrong"
-            })
+            console.log(err);  
+            return res.status(500).json(errorResponseBody);
         }
 };
 
+//---------------------------------------------------------------------------------------
 
-
+/*
+ what was stored inside the response.........
+   {
+        "acknowledged": true,
+        "deletedCount": 1
+    }
+ */
 const deleteMovie= async (req,res)=>{
     try{
-        const response = await Movie.deleteOne({
-            _id:req.params.id
-        });
-        return res.status(200).json({
-            success:true,
-            error:{},
-            message:"successfully deleated the movie",
-            data:response
-        })
+        const response = await movieService.deleteMovie(req.params.id);
+        successResponseBody.data = response;
+        successResponseBody.message = "successfully deleted the movie";
+        return res.status(200).json(successResponseBody);
     }catch(err){
         console.log(err);
-        return res.status(500).json({
-            success:false,
-            error:err,
-            message:"something get wrong",
-            data:{}
-        });
+        return res.status(500).json(errorResponseBody);
     }
 };
 
 
+//---------------------------------------------------------------------------------------
 const getMovie = async(req,res)=>{
     try{
         /**
@@ -82,16 +87,34 @@ const getMovie = async(req,res)=>{
         
     }catch(err){
         console.log(err);
-        return res.status(500).json({
-            success:false,
-            error:err,
-            message:"something get wrong",
-            data:{}
-        });
+        return res.status(500).json(errorResponseBody);
     }
 };
+
+//---------------------------------------------------------------------------------------
+
+const updateMovie = async (req, res)=>{
+    try{
+
+        const response = await movieService.updateMovie(req.params.id , req.body);
+        if(response.err){
+            errorResponseBody.error = response.err;
+            return res.status(response.code).json(errorResponseBody);
+        }
+        successResponseBody.data = response;
+        return res.status(200).json(successResponseBody);
+    }catch(err){
+       console.log(err);
+       return res.status(500).json(errorResponseBody);
+    }
+}
+
+
+
+//---------------------------------------------------------------------------------------
 module.exports={
     createMovie, 
     deleteMovie,
-    getMovie
+    getMovie,
+    updateMovie
 }

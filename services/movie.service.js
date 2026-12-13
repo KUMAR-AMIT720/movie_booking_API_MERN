@@ -1,6 +1,40 @@
 //  model folder and services folder , combining both we call model layer 
 const Movie =require("../models/movies.model");
+const { successResponseBody } = require("../utils/responsebody");
 
+//---------------------------------------------------------------------------------------
+const deleteMovie = async (id) => {
+    const response = await Movie.findByIdAndDelete(id);
+    return response;                                             
+}
+
+
+//--------------------------------------------------------------------------------------
+
+const createMovie = async (data)=>{
+    /*
+const movie = await Movie.create(data);  //privious  code wich we can do without service folder
+    return movie;
+    */ // going deep in error analysis..
+      try{
+        const movie = await Movie.create(data);
+        return movie;
+      }catch(error){
+        if(error.name == "ValidationError"){
+            let err={};
+            Object.keys(error.errors).forEach((key)=>{
+                err[key] = error.errors[key].message;
+            });
+            console.log(err);
+            return {err: err,code: 422};
+        } else {
+            throw error;
+        }
+      }
+};
+
+
+//---------------------------------------------------------------------------------------
 
 const getMovieById = async(id)=>{
     const movie = await Movie.findById(id);
@@ -13,6 +47,31 @@ const getMovieById = async(id)=>{
     return movie;
 }
 
+//---------------------------------------------------------------------------------------
+const updateMovie = async ( id , data)=>{
+    try{
+      const response = await Movie.findByIdAndUpdate(id , data , {returnDocument: "after" , runValidators: true});
+      successResponseBody.data = response;
+     return response;
+    }catch(error){
+       if(error.name == "ValidationError"){
+            let err={};
+            Object.keys(error.errors).forEach((key)=>{
+                err[key] = error.errors[key].message;
+            });
+            console.log(err);
+            return {err: err,code: 422};
+        } else {
+            throw error;
+        }
+    }
+
+    
+}
+
 module.exports ={
-    getMovieById
+    getMovieById,
+    deleteMovie,
+    createMovie,
+    updateMovie
 }
