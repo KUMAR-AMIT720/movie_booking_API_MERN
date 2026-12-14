@@ -69,9 +69,46 @@ const updateMovie = async ( id , data)=>{
     
 }
 
+//---------------------------THEATER RESOURCE PLANING------------------------------------
+
+const fetchMovies = async (filter) =>{
+   
+    let query ={};
+    
+    if(filter.name){
+        query.name = filter.name;
+       /*
+       sends this if you want to search by matching words or ignor upper and lowe case
+        query.name = {
+        $regex: filter.name,
+        $options: "i"
+         };
+       */
+    }
+    
+    /*
+    Remember this important MongoDB concept:
+    - {} → No filter, fetch all documents.
+    - { name: "Avengers" } → Fetch documents matching the name.
+    - { language: "hindi" } → Fetch Hindi movies.
+    */
+
+    let movies = await Movie.find(query); // Movie.find();=> this return array
+    // if query ={empty} => it return all the movies document.
+        
+     if (movies.length === 0) {
+        return {
+            err: "No movies found",
+            code: 404
+        };
+    }
+    return movies;
+}
+
 module.exports ={
     getMovieById,
     deleteMovie,
     createMovie,
-    updateMovie
+    updateMovie,
+    fetchMovies
 }

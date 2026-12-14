@@ -70,6 +70,8 @@ const deleteMovie= async (req,res)=>{
 
 
 //---------------------------------------------------------------------------------------
+
+// search is done on the bassis of id ,here the request must contain id of the movie , or search is done by their id 
 const getMovie = async(req,res)=>{
     try{
         /**
@@ -112,9 +114,27 @@ const updateMovie = async (req, res)=>{
 
 
 //---------------------------------------------------------------------------------------
+
+// search is done on given query parameter , such as name . the response contains the movie whos name was present in the query. if in case not any movie name  was given then all the list of movie was send as response.   
+const getMovies = async (req,res) => {
+    try{
+        const response = await movieService.fetchMovies(req.query);
+        if(response.err){
+            errorResponseBody.err = response.err;
+            return res.status(response.code).json(errorResponseBody);
+        }
+        successResponseBody.data = response;
+        return res.status(200).json(successResponseBody);
+    }catch(error){
+        console.log(error);
+        errorResponseBody.err = error;
+        return res.status(500).json(errorResponseBody);
+    }
+}
 module.exports={
     createMovie, 
     deleteMovie,
     getMovie,
-    updateMovie
+    updateMovie,
+    getMovies
 }

@@ -14,6 +14,7 @@ const routes = (app) => {
   // to update selective field we use patch method , which can be used with the same 
  //  delete function
   app.patch("/mba/api/v1/movies/:id",movieController.updateMovie);
+  app.get("/mba/api/v1/movies", movieController.getMovies);
 }
 
 
