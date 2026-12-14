@@ -1,4 +1,5 @@
 
+//-----------------------------------FOR RESPONSE----------------------------------------
 const errorResponseBody = {
     error: {},
     data: {},
@@ -13,7 +14,18 @@ const successResponseBody = {
     data: {}
 };
 
+//-----------------------------FOR REQUEST-----------------------------------------------
+
+const badRequestResponse = {
+            success:false,
+            err:"some of the movie  data is not present in the request sent",
+            data:{},
+            message:"malformed request | Bad request"
+}
+
+
 module.exports = {
     errorResponseBody,
-    successResponseBody
+    successResponseBody,
+    badRequestResponse
 };
