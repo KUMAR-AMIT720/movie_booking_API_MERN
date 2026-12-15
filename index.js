@@ -8,7 +8,7 @@ env.config(); // to initilize our .env file
 // we can use it as : const PORT = process.env.PORT; then the value of port was assign to PORT.
 
 const mongoose = require("mongoose");
-const Movie=require("./models/movies.model.js");
+// const Movie=require("./models/movies.model.js");
 const app = express();
 
 
