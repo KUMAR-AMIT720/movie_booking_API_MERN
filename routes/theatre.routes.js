@@ -10,14 +10,16 @@ const routes = (app) => {
         theatrecontrollers.createTheatre
     );
 
-    //app.delete("/mba/api/v1/theatres/:id" ,theatrecontrollers )
+    app.delete("/mba/api/v1/theatres/:id" ,
+        theatrecontrollers.destroy);
 
     app.get(
         "/mba/api/v1/theatres/:id" ,
         theatrecontrollers.getTheatre
     );
 
-    app.get("/mba/api/v1/theatres" , theatrecontrollers.getTheatres);
+    app.get("/mba/api/v1/theatres" ,
+         theatrecontrollers.getTheatres);
 };
 
 module.exports = routes;

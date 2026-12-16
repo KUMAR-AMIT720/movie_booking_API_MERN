@@ -1,5 +1,5 @@
 const Theatre = require("../models/theatre.model");
-const { successResponseBody, errorResponseBody } = require("../utils/responsebody");
+const { successResponseBody, errorResponseBody, badRequestResponse } = require("../utils/responsebody");
 const theatreService =require("../services/theatre.service");
 
 
@@ -52,8 +52,27 @@ const getTheatres = async (req , res)=>{
     }
 }
 
+ const destroy = async (req , res)=>{
+    try{
+        const response = await theatreService.deleteTheatre(req.params.id);
+        if(response.err){
+            badRequestResponse.err = response.err;
+            return res.status(response.code).json(badRequestResponse);
+        }
+        successResponseBody.data = response;
+        successResponseBody.message = "the theatre get successfully deleted";
+        return res.status(200).json(successResponseBody);
+    }catch(error){
+        console.log(error);
+        errorResponseBody.err = response.error;
+        errorResponseBody.message = "due to server side fault theatre was not deleted";
+        return res.status(500).json(errorResponseBody);
+    }
+ }
+
 module.exports ={
     createTheatre,
     getTheatre,
-    getTheatres
+    getTheatres,
+    destroy
 }
