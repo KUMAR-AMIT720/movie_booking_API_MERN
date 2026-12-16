@@ -1,0 +1,45 @@
+const Theatre = require("../models/theatre.model");
+const { successResponseBody, errorResponseBody } = require("../utils/responsebody");
+const theatreService =require("../services/theatre.service");
+
+
+const createTheatre = async (req , res) =>{
+   try{
+        const response = await theatreService.createTheatre(req.body);
+        if(response.err){ // response.err => {err: err,code: 422}  agar throw error; hai tho response.err nahi hai
+            errorResponseBody.err = response.err;
+            errorResponseBody.message = "something went wrong from client side"
+            return res.status(response.code).json(errorResponseBody);
+        }
+        successResponseBody.data = response;
+        successResponseBody.message = "theatre created successfully";
+        return res.status(201).json(successResponseBody);
+    }catch(error){
+        console.log(error);
+        errorResponseBody.err = error;
+        errorResponseBody.message = "something went wrong from server side";
+        return res.status(500).json(errorResponseBody);
+    }
+};
+
+const getTheatre = async (req,res)=>{
+    try{
+        const response = await theatreService.getTheatre(req.params.id);
+    if(response.err){
+        errorResponseBody.data = "id was wrong and not matched by any movie id";
+        return res.status(response.code).json(errorResponseBody);
+    }
+    successResponseBody.message = "successfully fetched the data";
+    successResponseBody.data = response ;
+    return res.status(201).json(successResponseBody);
+    }catch(error){
+        console.log(error);
+        errorResponseBody.err = error;
+        return res.status(500).json(errorResponseBody);
+    }
+}
+
+module.exports ={
+    createTheatre,
+    getTheatre
+}

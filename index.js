@@ -13,7 +13,7 @@ const app = express();
 
 
 const MovieRoutes = require("./routes/movie.routes.js");
-
+const theatreroutes = require("./routes/theatre.routes.js");
 
 //middlewares
 app.use(express.json());
@@ -21,6 +21,7 @@ app.use(express.urlencoded({extended:false}));
 
 // invoking movies routes
 MovieRoutes(app);
+theatreroutes(app);
 
 
 app.listen(process.env.PORT,async()=>{
