@@ -39,7 +39,21 @@ const getTheatre = async (req,res)=>{
     }
 }
 
+const getTheatres = async (req , res)=>{
+    try{
+        const response = await  theatreService.getAllTheatre();
+        successResponseBody.data = response;
+        successResponseBody.message = "successfully fetched all the theatres"; 
+        return res.status(201).json(successResponseBody);
+    }catch(error){
+        console.log(error);
+        errorResponseBody.err = error;
+        return res.status(500).json(errorResponseBody);
+    }
+}
+
 module.exports ={
     createTheatre,
-    getTheatre
+    getTheatre,
+    getTheatres
 }
