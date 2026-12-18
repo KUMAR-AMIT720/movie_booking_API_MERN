@@ -3,9 +3,26 @@ const Movie =require("../models/movies.model");
 const { successResponseBody } = require("../utils/responsebody");
 
 //---------------------------------------------------------------------------------------
+/**
+ * 
+ * @param {*} id -->this was the id of the movie which we have to delete
+ * @returns --> response  , error object and error
+ */
+
 const deleteMovie = async (id) => {
-    const response = await Movie.findByIdAndDelete(id);
-    return response;                                             
+    try{
+        const response = await Movie.findByIdAndDelete(id);
+        if(!response){
+            return {
+                err:"there is not any movie present with the given id",
+                code:404
+            };
+        }
+        return response;
+    }catch(error){
+        console.log(error);
+        throw error;
+    }                                             
 }
 
 

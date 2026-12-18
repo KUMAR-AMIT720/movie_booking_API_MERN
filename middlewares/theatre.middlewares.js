@@ -1,6 +1,6 @@
 const Theatre = require("../models/theatre.model");
 
-const {badRequestResponse} = require("../utils/responsebody");
+const {badRequestResponse, errorResponseBody} = require("../utils/responsebody");
 
 const validatecreaterequest = async (req , res , next) => {
     // validate theatre name
@@ -24,8 +24,34 @@ const validatecreaterequest = async (req , res , next) => {
     next();
 }
 
+const validateUpdateMoviesRequest = async (req , res ,next) => {
+    // validation of insert parameter
+    if(!req.body.insert){
+        errorResponseBody.message = " insert parameter is not present";
+        return res.status(400).json(errorResponseBody);
+    }
 
+    // validation of moviesId parameter
+    if(!req.body.movieIds){
+        errorResponseBody.message = " movieIds parameter is not present";
+        return res.status(400).json(errorResponseBody);
+    }
+
+    // validation of data type of movieId
+    if(!(movieIds instanceof Array)){
+        errorResponseBody.message = "Expected array of movies but found something else"
+        return res.status(400).json(errorResponseBody);
+    }
+  // validate moviesIds are empty or not
+    if(req.body.movieIds.length <= 0){
+        errorResponseBody.message = " no movies  is  present";
+        return res.status(400).json(errorResponseBody);
+    }
+
+    next();
+}
 
 module.exports = {
-    validatecreaterequest
+    validatecreaterequest ,
+   validateUpdateMoviesRequest
 }

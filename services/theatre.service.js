@@ -62,9 +62,41 @@ const deleteTheatre = async (id)=>{
    }
 }
 
+const updateMoviesInTheatre = async (theatreId, moviesIds, insert) => {
+    try{
+      const theatre = await Theatre.findById(theatreId);
+      if(!theatre){
+        return {
+            err:"theatreId was wrong or with this theatre is not present",
+            code:404
+        }; 
+      }
+      if(insert){
+        // we need to add movies
+        moviesIds.forEach( movieId => {
+            theatre.movies.push(movieId);
+        });
+      }else{
+        // if we want to remove the id 
+        let savedMovieIds = theatre.movies ; // as savemovieId is made in javascript
+        moviesIds.forEach(movieId =>{
+            savedMovieIds =savedMovieIds.filter(smi => smi == movieId);
+        });
+        theatre.movies = savedMovieIds ; //this was done in the javascript code 
+      }
+     // to acutually save this data we have to use
+     await theatre.save();
+    return theatre;
+
+    }catch(error){
+        console.log(error);
+        throw error;
+    }
+}
 module.exports = {
     createTheatre,
     getTheatre,
     getAllTheatre,
-    deleteTheatre
+    deleteTheatre,
+    updateMoviesInTheatre
 }

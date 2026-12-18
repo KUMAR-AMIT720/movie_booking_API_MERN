@@ -15,7 +15,11 @@ const theatreSchema = new mongoose.Schema({
         type:Number,
         required:true
      },
-     address:String
+     address:String,
+     movies:{
+      type:[mongoose.Schema.Types.ObjectId], //square bracket because we have multiple movie , and its shows its store in array.
+      ref:"Movie"
+     }
 
 },{timestamps:true});
 // here a new collection was formed with name Theatre And  multiple document is stored in this collection following the theatreschema.

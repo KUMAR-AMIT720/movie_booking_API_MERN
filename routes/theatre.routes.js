@@ -20,6 +20,11 @@ const routes = (app) => {
 
     app.get("/mba/api/v1/theatres" ,
          theatrecontrollers.getTheatres);
-};
 
+
+    app.patch("/mba/api/v1/theatres/:id/movies" ,
+        theatremiddlewares.validateUpdateMoviesRequest,
+        theatrecontrollers.updateMovies
+    )
+};
 module.exports = routes;
