@@ -26,7 +26,7 @@ const validatecreaterequest = async (req , res , next) => {
 
 const validateUpdateMoviesRequest = async (req , res ,next) => {
     // validation of insert parameter
-    if(!req.body.insert){
+    if(req.body.insert === undefined ){   // is inser parameter is present or not 
         errorResponseBody.message = " insert parameter is not present";
         return res.status(400).json(errorResponseBody);
     }
@@ -38,7 +38,7 @@ const validateUpdateMoviesRequest = async (req , res ,next) => {
     }
 
     // validation of data type of movieId
-    if(!(movieIds instanceof Array)){
+    if(!(req.body.movieIds instanceof Array)){
         errorResponseBody.message = "Expected array of movies but found something else"
         return res.status(400).json(errorResponseBody);
     }

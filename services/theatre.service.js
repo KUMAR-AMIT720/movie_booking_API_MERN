@@ -36,9 +36,34 @@ const getTheatre = async (id)=>{
     }
 };
 
-const getAllTheatre = async ()=>{
+/**
+ const getAllTheatre = async ()=>{
     try{
          const response =  await Theatre.find({});
+         return response;
+    }catch(error){
+        console.log(error);
+        throw error;
+    }
+}
+ */
+
+const getAllTheatre = async (data)=>{
+    try{
+        let query ={};
+        //  if( data && data.city) its insure  that data must be present and data.city exists and is truthy.After that the code executes
+        if( data && data.city){
+            query.city = data.city ; 
+        }
+        if( data && data.pincode){
+            query.pincode = data.pincode ; 
+        }
+        if(data && data.name){
+            // this checks whether name is present in query parameter or not
+            query.name = data.name ; 
+        }
+
+         const response =  await Theatre.find(query);
          return response;
     }catch(error){
         console.log(error);
@@ -62,7 +87,7 @@ const deleteTheatre = async (id)=>{
    }
 }
 
-const updateMoviesInTheatre = async (theatreId, moviesIds, insert) => {
+const updateMoviesInTheatre = async (theatreId, movieIds, insert) => {
     try{
       const theatre = await Theatre.findById(theatreId);
       if(!theatre){
@@ -73,20 +98,23 @@ const updateMoviesInTheatre = async (theatreId, moviesIds, insert) => {
       }
       if(insert){
         // we need to add movies
-        moviesIds.forEach( movieId => {
+        movieIds.forEach( movieId => {
             theatre.movies.push(movieId);
         });
       }else{
         // if we want to remove the id 
-        let savedMovieIds = theatre.movies ; // as savemovieId is made in javascript
-        moviesIds.forEach(movieId =>{
-            savedMovieIds =savedMovieIds.filter(smi => smi == movieId);
+        let savedMovieIds = theatre.movies ; // as savemovieId is made in javascript which contain array of moviesid.
+        movieIds.forEach(movieId =>{
+            savedMovieIds =savedMovieIds.filter(smi => smi != movieId);
         });
         theatre.movies = savedMovieIds ; //this was done in the javascript code 
       }
      // to acutually save this data we have to use
      await theatre.save();
-    return theatre;
+     // return theatre;--> if we use this then only array of movies was returned 
+     // but if we use populate then its return whole movieId object in movies array , but in database only movieId was present.
+     return theatre.populate("movies");
+
 
     }catch(error){
         console.log(error);

@@ -41,7 +41,7 @@ const getTheatre = async (req,res)=>{
 
 const getTheatres = async (req , res)=>{
     try{
-        const response = await  theatreService.getAllTheatre();
+        const response = await  theatreService.getAllTheatre(req.query);
         successResponseBody.data = response;
         successResponseBody.message = "successfully fetched all the theatres"; 
         return res.status(201).json(successResponseBody);
