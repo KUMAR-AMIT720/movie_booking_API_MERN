@@ -51,6 +51,7 @@ const getTheatre = async (id)=>{
 const getAllTheatre = async (data)=>{
     try{
         let query ={};
+        let pagination ={};
         //  if( data && data.city) its insure  that data must be present and data.city exists and is truthy.After that the code executes
         if( data && data.city){
             query.city = data.city ; 
@@ -62,8 +63,17 @@ const getAllTheatre = async (data)=>{
             // this checks whether name is present in query parameter or not
             query.name = data.name ; 
         }
+        if(data && data.limit){
+            pagination.limit = data.limit ;
+        }
+        if( data && data.skip){
+            // for first page we send skip as 0
+            // as in single page we have three default value , as we put skip params as 2 then it get multiplyed by 2 and 6 object are skipped ... 
+            let perpage = (data.limit) ? data.limit : 3;
+            pagination.skip = data.skip * perpage;
+        }
 
-         const response =  await Theatre.find(query);
+         const response =  await Theatre.find(query, {}, pagination);
          return response;
     }catch(error){
         console.log(error);
