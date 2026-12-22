@@ -26,5 +26,12 @@ const routes = (app) => {
         theatremiddlewares.validateUpdateMoviesRequest,
         theatrecontrollers.updateMovies
     )
+     app.patch("/mba/api/v1/theatres/:id" ,
+        theatrecontrollers.update
+    )
+
+    app.put("/mba/api/v1/theatres/:id" ,
+        theatrecontrollers.update
+    )
 };
 module.exports = routes;

@@ -131,10 +131,34 @@ const updateMoviesInTheatre = async (theatreId, movieIds, insert) => {
         throw error;
     }
 }
+//as any one can update the theatre so we add a update route to give access to authorised user
+ const updateTheatre = async (id, data) => {
+    try{
+         const response = await Theatre.findByIdAndUpdate(id , data , {new:true , runValidators:true});
+         if(!response){
+            return {
+                err: "no theatre found for given theatre id",
+                code:404
+            };
+         }
+         return response;
+
+       }catch(error){
+        if(error.name == "ValidationError" || error.name == "CastError") {
+            let err ={};
+            Object.keys(error.errors).forEach((key)=>{
+                err[key] = error.errors[key].message ;
+            });
+            return {err:err , code: 422};
+        }
+        throw error;
+       }
+ }
 module.exports = {
     createTheatre,
     getTheatre,
     getAllTheatre,
     deleteTheatre,
-    updateMoviesInTheatre
+    updateMoviesInTheatre,
+    updateTheatre
 }
