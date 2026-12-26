@@ -19,6 +19,11 @@ const theatreroutes = require("./routes/theatre.routes.js");
 app.use(express.json());
 app.use(express.urlencoded({extended:false}));
 
+// as this gives which cmd  of mongoose was run to find the given data in terminal
+// to fetch the theatre by movieId we run this cmd :
+//  theatres.find({ movies: { '$all': [ ObjectId("6b1a8cd57010123a9d36d22a") ] } }, {}) AND this is shown in terminal dur to this mongoose.set("debug",true);
+mongoose.set("debug",true);
+
 // invoking movies routes
 MovieRoutes(app);
 theatreroutes(app);

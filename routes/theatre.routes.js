@@ -33,5 +33,10 @@ const routes = (app) => {
     app.put("/mba/api/v1/theatres/:id" ,
         theatrecontrollers.update
     )
+
+    app.get(
+        "/mba/api/v1/theatres/:id/movies" ,
+        theatrecontrollers.getMovies
+    );
 };
 module.exports = routes;

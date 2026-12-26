@@ -1,5 +1,5 @@
 const Theatre = require("../models/theatre.model");
-
+const Movie = require("../models/movies.model")
 
 const createTheatre = async (data)=>{
     try{
@@ -63,6 +63,12 @@ const getAllTheatre = async (data)=>{
             // this checks whether name is present in query parameter or not
             query.name = data.name ; 
         }
+        if( data && data.movieId){
+            
+            //$all: Yeh MongoDB ka ek Array Query Operator hai. Iska kaam yeh check karna hota hai ki jo list hum de rahe hain, woh poori ki poori database wale array mein maujood hai ya nahi.
+            query.movies = {$all:data.movieId};
+            // kis kis theatre ke movies wale array me ye movie hai usko result me lauta dega.
+        }
         if(data && data.limit){
             pagination.limit = data.limit ;
         }
@@ -99,7 +105,10 @@ const deleteTheatre = async (id)=>{
 
 const updateMoviesInTheatre = async (theatreId, movieIds, insert) => {
     try{
-      const theatre = await Theatre.findById(theatreId);
+    /*
+    THIS CODE HAS FAULT THAT IN MOVIES ARRAY SAME MOVIES WAS ADDED MULTIPLE TIMES
+
+          const theatre = await Theatre.findById(theatreId);
       if(!theatre){
         return {
             err:"theatreId was wrong or with this theatre is not present",
@@ -119,6 +128,27 @@ const updateMoviesInTheatre = async (theatreId, movieIds, insert) => {
         });
         theatre.movies = savedMovieIds ; //this was done in the javascript code 
       }
+     */
+
+      //  ====>   =====>   SOLUTION TO THE DUPLICACY OF THE MOVIES IN THEATRE IS 
+       let theatre;
+        if (insert) {
+            // we need to add movies
+            theatre = await Theatre.findByIdAndUpdate(
+                {_id: theatreId},
+                {$addToSet: {movies: {$each: movieIds}}},
+                {new: true}
+            );
+        } else {
+            // we need to remove movies
+            theatre = await Theatre.findByIdAndUpdate(
+                {_id: theatreId},
+                {$pull: {movies: {$in: movieIds}}},
+                {new: true}
+            );
+        }
+        
+
      // to acutually save this data we have to use
      await theatre.save();
      // return theatre;--> if we use this then only array of movies was returned 
@@ -127,6 +157,12 @@ const updateMoviesInTheatre = async (theatreId, movieIds, insert) => {
 
 
     }catch(error){
+         if(error.name == 'TypeError') {
+            throw {
+                code: STATUS.NOT_FOUND,
+                err: 'No theatre found for the given id'
+            }
+        }
         console.log(error);
         throw error;
     }
@@ -154,11 +190,27 @@ const updateMoviesInTheatre = async (theatreId, movieIds, insert) => {
         throw error;
        }
  }
+ const getMoviesInTheatre = async (id)=>{
+    try{
+        const theatre = await Theatre.findById(id ,{ name:1 , movies:1 , address:1}).populate("movies");
+        if(!theatre){
+            return {
+                err: "no theatre with this id found",
+                code: 404
+            };
+        }
+        return theatre;
+    }catch(error){
+        console.log(error);
+        throw error;
+    }
+ }
 module.exports = {
     createTheatre,
     getTheatre,
     getAllTheatre,
     deleteTheatre,
     updateMoviesInTheatre,
-    updateTheatre
+    updateTheatre,
+    getMoviesInTheatre
 }
