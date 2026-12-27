@@ -205,6 +205,22 @@ const updateMoviesInTheatre = async (theatreId, movieIds, insert) => {
         throw error;
     }
  }
+
+ const checkMovieInATheatre = async (movieId , theatreId) =>{
+    try{
+        const response = await Theatre.findById(theatreId);
+        if(!response){
+            return {
+                err:"no such theatre found for given id",
+                code:404
+            };
+        }
+        return response.movies.indexOf(movieId) != -1;
+    }catch(error){
+        console.log(error);
+        throw error;
+    }
+ }
 module.exports = {
     createTheatre,
     getTheatre,
@@ -212,5 +228,6 @@ module.exports = {
     deleteTheatre,
     updateMoviesInTheatre,
     updateTheatre,
-    getMoviesInTheatre
+    getMoviesInTheatre,
+    checkMovieInATheatre
 }

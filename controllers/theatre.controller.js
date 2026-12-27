@@ -122,9 +122,31 @@ const getMovies = async (req , res)=>{
     }catch(error){
         errorResponseBody.err = error;
         return res.status(500).json(errorResponseBody);
-    }
+    }  
 }
 
+
+const checkMovie = async (req,res)=>{
+    try{
+   const response = await theatreService.checkMovieInATheatre(  req.params.movieId ,req.params.theatreId);
+      if(response.err){
+        errorResponseBody.err = response.err ;
+        return res.status(response.code).json(errorResponseBody);
+      }
+      if(response == true){
+        successResponseBody.data = response ;
+        successResponseBody.message = " successfully checked that movie is present in the  given theatre";
+      }else{
+        successResponseBody.data = response ;
+        successResponseBody.message = " successfully checked that movie is not present in the  given theatre";
+      }
+      
+      return res.status(200).json(successResponseBody);
+    }catch(error){
+        errorResponseBody.err = error;
+        return res.status(500).json(errorResponseBody);
+    }
+} 
 module.exports ={
     createTheatre,
     getTheatre,
@@ -132,5 +154,6 @@ module.exports ={
     destroy,
     updateMovies,
     update,
-    getMovies
+    getMovies,
+    checkMovie
 }

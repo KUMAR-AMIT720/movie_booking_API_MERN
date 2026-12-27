@@ -38,5 +38,8 @@ const routes = (app) => {
         "/mba/api/v1/theatres/:id/movies" ,
         theatrecontrollers.getMovies
     );
+    app.get("/mba/api/v1/theatres/:theatreId/movie/:movieId" , 
+        theatrecontrollers.checkMovie
+    );
 };
 module.exports = routes;
