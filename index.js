@@ -14,6 +14,7 @@ const app = express();
 
 const MovieRoutes = require("./routes/movie.routes.js");
 const theatreroutes = require("./routes/theatre.routes.js");
+const userRoutes = require("./routes/auth.routes.js")
 
 //middlewares
 app.use(express.json());
@@ -27,6 +28,8 @@ mongoose.set("debug",true);
 // invoking movies routes
 MovieRoutes(app);
 theatreroutes(app);
+userRoutes(app);
+
 
 
 app.listen(process.env.PORT,async()=>{
