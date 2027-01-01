@@ -1,6 +1,4 @@
 const User = require("../models/user.model");
-const { successResponseBody , errorResponseBody} = require("../utils/responsebody");
-
 
 const createUser = async (data)=>{
     try{
