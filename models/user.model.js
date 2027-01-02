@@ -1,5 +1,7 @@
 const mongoose = require("mongoose");
 const bcrypt = require("bcrypt");
+const { USER_ROLE , USER_STATUS} = require("../utils/constants");
+
 const userschema = new mongoose.Schema({
     name:{
         type:String,
@@ -22,12 +24,14 @@ const userschema = new mongoose.Schema({
     userRole:{
         type: String,
         required:true,
-        default:"CUSTOMER"
+        enum:[USER_ROLE.customer, USER_ROLE.admin , USER_ROLE.client],
+        default:USER_ROLE.customer
     },
     userStatus:{
         type:String,
         required:true,
-        default:"APPROVED"
+        enum:[USER_STATUS.approved , USER_STATUS.pending , USER_STATUS.rejected],
+        default:USER_STATUS.approved
     }
 },{timestamps:true});
 
